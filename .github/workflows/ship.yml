@@ -34,17 +34,23 @@ jobs:
       - name: Accept Android Licenses
         run: |
           SDK_ROOT="$HOME/.buildozer/android/platform/android-sdk"
-          mkdir -p "$SDK_ROOT/cmdline-tools"
+          mkdir -p "$SDK_ROOT/cmdline-tools" "$SDK_ROOT/tools/bin"
           curl -fsSL "https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip" -o /tmp/cmdline-tools.zip
           unzip -q /tmp/cmdline-tools.zip -d /tmp/cmdtools-extract
           mv /tmp/cmdtools-extract/cmdline-tools "$SDK_ROOT/cmdline-tools/latest"
-          export PATH="$SDK_ROOT/cmdline-tools/latest/bin:$PATH"
+
+          ln -sfn "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" "$SDK_ROOT/tools/bin/sdkmanager"
+          export ANDROID_SDK_ROOT="$SDK_ROOT"
+          export ANDROID_HOME="$SDK_ROOT"
+          export PATH="$SDK_ROOT/cmdline-tools/latest/bin:$SDK_ROOT/tools/bin:$PATH"
           yes | sdkmanager --sdk_root="$SDK_ROOT" --licenses
 
       - name: Build with Buildozer
         run: |
           SDK_ROOT="$HOME/.buildozer/android/platform/android-sdk"
-          export PATH="$SDK_ROOT/cmdline-tools/latest/bin:$PATH"
+          export ANDROID_SDK_ROOT="$SDK_ROOT"
+          export ANDROID_HOME="$SDK_ROOT"
+          export PATH="$SDK_ROOT/cmdline-tools/latest/bin:$SDK_ROOT/tools/bin:$PATH"
           buildozer -v android debug
 
       - name: Upload APK
