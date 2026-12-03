@@ -1,0 +1,89 @@
+{
+  "productos": [
+    {
+      "nombre": "g",
+      "precio_compra": 10.0,
+      "precio_venta": 12.0,
+      "stock": 16,
+      "activo": true
+    },
+    {
+      "nombre": "h",
+      "precio_compra": 15.0,
+      "precio_venta": 20.0,
+      "stock": 15,
+      "activo": true
+    },
+    {
+      "nombre": "i",
+      "precio_compra": 100.0,
+      "precio_venta": 200.0,
+      "stock": 40,
+      "activo": true
+    },
+    {
+      "nombre": "a",
+      "precio_compra": 120.0,
+      "precio_venta": 500.0,
+      "stock": 20,
+      "activo": true
+    },
+    {
+      "nombre": "glup negro",
+      "precio_compra": 900.0,
+      "precio_venta": 1600.0,
+      "stock": 20,
+      "activo": true
+    }
+  ],
+  "movimientos": [
+    {
+      "id": 1,
+      "tipo": "venta",
+      "producto": "g",
+      "cantidad": 4,
+      "precio_unitario": 12.0,
+      "total_bs": 48.0,
+      "fecha": "2026-12-02 20:28",
+      "pagado_bs": 48.0,
+      "ajuste_bs": 0.0,
+      "anulado": false,
+      "pagos": [
+        {
+          "metodo": "efectivo_bs",
+          "monto": 48.0,
+          "moneda": "Bs",
+          "monto_bs": 48.0
+        }
+      ],
+      "pagos_fiado": [],
+      "tasa": 932.0864,
+      "estado": "pagada"
+    },
+    {
+      "id": 2,
+      "tipo": "venta",
+      "producto": "h",
+      "cantidad": 5,
+      "precio_unitario": 20.0,
+      "total_bs": 100.0,
+      "fecha": "2026-12-02 20:28",
+      "pagado_bs": 50.0,
+      "ajuste_bs": 0.0,
+      "anulado": false,
+      "pagos": [],
+      "pagos_fiado": [
+        {
+          "fecha": "2026-12-03 15:17",
+          "monto": 50.0,
+          "moneda": "Bs",
+          "metodo": "efectivo_bs",
+          "monto_bs": 50.0
+        }
+      ],
+      "tasa": 932.0864,
+      "cliente": "dig",
+      "estado": "fiada"
+    }
+  ]
+}

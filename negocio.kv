@@ -1,0 +1,1042 @@
+# ==========================================
+# ESTILOS GLOBALES
+# ==========================================
+
+<ModernTextInput@TextInput>:
+    background_normal: ''
+    background_active: ''
+    background_color: 0, 0, 0, 0
+    foreground_color: 0, 0, 0, 1          # Letras NEGRAS para que se vean perfectas
+    hint_text_color: 0.4, 0.4, 0.4, 1     # Hint más oscuro
+    cursor_color: 0.0, 0.5, 0.9, 1
+    padding: dp(12), dp(12)
+    font_size: '16sp'
+    size_hint_y: None
+    height: dp(48)
+    canvas.before:
+        Color:
+            rgba: 1, 1, 1, 1
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [dp(8),]
+        Color:
+            rgba: 0.65, 0.65, 0.65, 1     # Borde más oscuro
+        Line:
+            rounded_rectangle: (self.x, self.y, self.width, self.height, dp(8))
+            width: 1.2
+
+<ModernSpinner@Spinner>:
+    background_normal: ''
+    background_down: ''
+    background_color: 1, 1, 1, 1
+    color: 0, 0, 0, 1
+    size_hint_y: None
+    height: dp(48)
+    canvas.before:
+        Color:
+            rgba: 1, 1, 1, 1
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [dp(8),]
+        Color:
+            rgba: 0.65, 0.65, 0.65, 1     # Borde más oscuro
+        Line:
+            rounded_rectangle: (self.x, self.y, self.width, self.height, dp(8))
+            width: 1.2
+
+<PrimaryButton@Button>:
+    background_normal: ''
+    background_color: 0.0, 0.5, 0.9, 1
+    font_size: '16sp'
+    bold: True
+    size_hint_y: None
+    height: dp(50)
+    canvas.before:
+        Color:
+            rgba: self.background_color
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [dp(10),]
+
+<SuccessButton@Button>:
+    background_normal: ''
+    background_color: 0.1, 0.7, 0.3, 1
+    font_size: '16sp'
+    bold: True
+    size_hint_y: None
+    height: dp(50)
+    canvas.before:
+        Color:
+            rgba: self.background_color
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [dp(10),]
+
+<DangerButton@Button>:
+    background_normal: ''
+    background_color: 0.9, 0.3, 0.3, 1
+    font_size: '16sp'
+    bold: True
+    size_hint_y: None
+    height: dp(50)
+    canvas.before:
+        Color:
+            rgba: self.background_color
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [dp(10),]
+
+<SecondaryButton@Button>:
+    background_normal: ''
+    background_color: 0.35, 0.4, 0.45, 1  # Gris oscuro pizarra
+    color: 1, 1, 1, 1                     # Letras blancas
+    font_size: '16sp'
+    bold: True
+    size_hint_y: None
+    height: dp(45)
+    canvas.before:
+        Color:
+            rgba: self.background_color
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [dp(10),]
+
+<CardLayout@BoxLayout>:
+    orientation: 'vertical'
+    padding: dp(15)
+    spacing: dp(12)
+    size_hint_y: None
+    height: self.minimum_height
+    canvas.before:
+        Color:
+            rgba: 1, 1, 1, 1
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [dp(12),]
+        Color:
+            rgba: 0.65, 0.65, 0.65, 1     # Borde más oscuro
+        Line:
+            rounded_rectangle: (self.x, self.y, self.width, self.height, dp(12))
+            width: 1.2
+
+<TextBackground>:
+    canvas.before:
+        Color:
+            rgba: 0.93, 0.95, 0.98, 1
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+<Label>:
+    font_name: 'fonts/NotoEmoji-Regular.ttf'
+
+<Button>
+    font_name: 'fonts/NotoEmoji-Regular.ttf'
+
+# ==========================================
+# PANTALLAS
+# ==========================================
+
+<MenuScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: dp(10)
+        spacing: dp(10)
+        canvas.before:
+            Color:
+                rgba: 0.93, 0.95, 0.98, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        Label:
+            text: "🥤 Heladería & Refrescos"
+            font_size: '24sp'
+            bold: True
+            color: 0.1, 0.1, 0.2, 1
+            size_hint_y: None
+            height: dp(40)
+            
+        Label:
+            text: root.tasa_info
+            font_size: '14sp'
+            size_hint_y: None
+            height: dp(25)
+            color: 0.0, 0.5, 0.9, 1
+
+        GridLayout:
+            cols: 3
+            spacing: dp(10)
+            size_hint_y: None
+            height: self.minimum_height
+
+            # Fila 1
+            Button:
+                text: "🛒\nVenta"
+                font_size: '15sp'
+                size_hint_y: None
+                height: dp(75)
+                background_color: 0.95, 0.95, 0.95, 1
+                on_release: root.registrar_venta()
+            Button:
+                text: "📦\nCompra"
+                font_size: '15sp'
+                size_hint_y: None
+                height: dp(75)
+                background_color: 0.95, 0.95, 0.95, 1
+                on_release: root.registrar_compra()
+            Button:
+                text: "🏷️\nProductos"
+                font_size: '15sp'
+                size_hint_y: None
+                height: dp(75)
+                background_color: 0.95, 0.95, 0.95, 1
+                on_release: root.ver_productos()
+            
+            # Fila 2
+            Button:
+                text: "➕\nAgregar"
+                font_size: '15sp'
+                size_hint_y: None
+                height: dp(75)
+                background_color: 0.95, 0.95, 0.95, 1
+                on_release: root.agregar_producto()
+            Button:
+                text: "✏️\nEditar"
+                font_size: '15sp'
+                size_hint_y: None
+                height: dp(75)
+                background_color: 0.95, 0.95, 0.95, 1
+                on_release: root.editar_producto()
+            Button:
+                text: "📊\nStock"
+                font_size: '15sp'
+                size_hint_y: None
+                height: dp(75)
+                background_color: 0.95, 0.95, 0.95, 1
+                on_release: root.ver_stock()
+                
+            # Fila 3
+            Button:
+                text: "🤝\nFiados"
+                font_size: '15sp'
+                size_hint_y: None
+                height: dp(75)
+                background_color: 0.95, 0.95, 0.95, 1
+                on_release: root.ver_fiados()
+            Button:
+                text: "💵\nCobrar"
+                font_size: '15sp'
+                size_hint_y: None
+                height: dp(75)
+                background_color: 0.95, 0.95, 0.95, 1
+                on_release: root.saldar_fiado()
+            Button:
+                text: "📜\nHistorial"
+                font_size: '15sp'
+                size_hint_y: None
+                height: dp(75)
+                background_color: 0.95, 0.95, 0.95, 1
+                on_release: root.historial()
+                
+            # Fila 4
+            Button:
+                text: "📈\nReportes"
+                font_size: '15sp'
+                size_hint_y: None
+                height: dp(75)
+                background_color: 0.95, 0.95, 0.95, 1
+                on_release: root.mostrar_reportes()
+            Button:
+                text: "🌙\nCierre"
+                font_size: '15sp'
+                size_hint_y: None
+                height: dp(75)
+                background_color: 0.95, 0.95, 0.95, 1
+                on_release: root.cierre_del_dia()
+            Button:
+                text: "⚙️\nConfig"
+                font_size: '15sp'
+                size_hint_y: None
+                height: dp(75)
+                background_color: 0.95, 0.95, 0.95, 1
+                on_release: root.configuracion()
+
+        Widget:
+
+        DangerButton:
+            text: "🚪 Salir de la App"
+            on_release: root.salir()
+
+# --- Textos de Consulta en Tarjetas ---
+<MostrarTextoScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: dp(15)
+        spacing: dp(15)
+        canvas.before:
+            Color:
+                rgba: 0.93, 0.95, 0.98, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+        Label:
+            text: root.titulo
+            font_size: '22sp'
+            bold: True
+            color: 0.1, 0.1, 0.2, 1
+            size_hint_y: None
+            height: dp(40)
+        CardLayout:
+            size_hint_y: 1
+            padding: dp(10)
+            ScrollView:
+                Label:
+                    text: root.texto
+                    font_name: 'RobotoMono-Regular'
+                    font_size: '13sp'
+                    color: 0.1, 0.1, 0.1, 1
+                    size_hint_y: None
+                    height: self.texture_size[1]
+                    text_size: self.width, None
+                    halign: 'left'
+                    valign: 'top'
+        SecondaryButton:
+            text: "⬅️ Volver"
+            on_release: root.volver()
+
+<HistorialScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: dp(15)
+        spacing: dp(15)
+        canvas.before:
+            Color:
+                rgba: 0.93, 0.95, 0.98, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+        Label:
+            text: "Historial"
+            font_size: '22sp'
+            bold: True
+            color: 0.1, 0.1, 0.2, 1
+            size_hint_y: None
+            height: dp(40)
+        BoxLayout:
+            size_hint_y: None
+            height: dp(45)
+            spacing: dp(5)
+            Button:
+                text: "Todos"
+                background_color: 0.8, 0.8, 0.8, 1
+                color: 0.1, 0.1, 0.1, 1
+                on_release: root.mostrar("todos")
+            Button:
+                text: "Compras"
+                background_color: 0.8, 0.8, 0.8, 1
+                color: 0.1, 0.1, 0.1, 1
+                on_release: root.mostrar("compras")
+            Button:
+                text: "Ventas"
+                background_color: 0.8, 0.8, 0.8, 1
+                color: 0.1, 0.1, 0.1, 1
+                on_release: root.mostrar("ventas")
+            Button:
+                text: "Fiados"
+                background_color: 0.8, 0.8, 0.8, 1
+                color: 0.1, 0.1, 0.1, 1
+                on_release: root.mostrar("fiados")
+        CardLayout:
+            size_hint_y: 1
+            padding: dp(10)
+            ScrollView:
+                Label:
+                    text: root.texto_actual
+                    font_name: 'RobotoMono-Regular'
+                    font_size: '12sp'
+                    color: 0.1, 0.1, 0.1, 1
+                    size_hint_y: None
+                    height: self.texture_size[1]
+                    text_size: self.width, None
+                    halign: 'left'
+                    valign: 'top'
+        SecondaryButton:
+            text: "⬅️ Volver"
+            on_release: root.volver()
+
+<CierreScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: dp(15)
+        spacing: dp(15)
+        canvas.before:
+            Color:
+                rgba: 0.93, 0.95, 0.98, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+        Label:
+            text: "Cierre del día"
+            font_size: '22sp'
+            bold: True
+            color: 0.1, 0.1, 0.2, 1
+            size_hint_y: None
+            height: dp(40)
+        BoxLayout:
+            size_hint_y: None
+            height: dp(48)
+            spacing: dp(5)
+            ModernTextInput:
+                id: fecha_input
+                hint_text: "AAAA-MM-DD"
+                multiline: False
+            PrimaryButton:
+                text: "Hoy"
+                size_hint_x: 0.3
+                on_release: root.generar_hoy()
+        CardLayout:
+            size_hint_y: 1
+            padding: dp(10)
+            ScrollView:
+                Label:
+                    text: root.texto_actual
+                    font_name: 'RobotoMono-Regular'
+                    font_size: '12sp'
+                    color: 0.1, 0.1, 0.1, 1
+                    size_hint_y: None
+                    height: self.texture_size[1]
+                    text_size: self.width, None
+                    halign: 'left'
+                    valign: 'top'
+        SecondaryButton:
+            text: "⬅️ Volver"
+            on_release: root.volver()
+
+# --- Configuración ---
+<ConfiguracionScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: dp(15)
+        spacing: dp(15)
+        canvas.before:
+            Color:
+                rgba: 0.93, 0.95, 0.98, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        Label:
+            text: "⚙️ Configuración"
+            font_size: '22sp'
+            bold: True
+            color: 0.1, 0.1, 0.2, 1
+            size_hint_y: None
+            height: dp(40)
+
+        ScrollView:
+            GridLayout:
+                cols: 1
+                spacing: dp(10)
+                size_hint_y: None
+                height: self.minimum_height
+                PrimaryButton:
+                    text: "🔀 Desactivar / Reactivar"
+                    background_color: 0.9, 0.9, 0.9, 1
+                    color: 0.1, 0.1, 0.1, 1
+                    on_release: root.gestionar_producto()
+                DangerButton:
+                    text: "🗑️ Anular movimiento"
+                    on_release: root.anular_movimiento()
+                PrimaryButton:
+                    text: "💱 Cambiar Tasa"
+                    background_color: 0.9, 0.9, 0.9, 1
+                    color: 0.1, 0.1, 0.1, 1
+                    on_release: root.cambiar_tasa()
+                PrimaryButton:
+                    text: "⚖️ Cambiar Tolerancia"
+                    background_color: 0.9, 0.9, 0.9, 1
+                    color: 0.1, 0.1, 0.1, 1
+                    on_release: root.cambiar_tolerancia()
+
+        SecondaryButton:
+            text: "⬅️ Volver"
+            on_release: root.volver()
+
+# --- Pantallas de Formularios ---
+<AgregarProductoScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: dp(15)
+        spacing: dp(15)
+        canvas.before:
+            Color:
+                rgba: 0.93, 0.95, 0.98, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+        Label:
+            text: "Agregar Producto"
+            font_size: '22sp'
+            bold: True
+            color: 0.1, 0.1, 0.2, 1
+            size_hint_y: None
+            height: dp(40)
+        CardLayout:
+            ModernTextInput:
+                id: nombre_input
+                hint_text: "📝 Nombre del producto"
+            ModernTextInput:
+                id: precio_compra_input
+                hint_text: "💵 Precio compra (Bs.)"
+                input_filter: 'float'
+            ModernTextInput:
+                id: precio_venta_input
+                hint_text: "🏷️ Precio venta (Bs.)"
+                input_filter: 'float'
+            ModernTextInput:
+                id: stock_input
+                hint_text: "📦 Stock inicial"
+                input_filter: 'int'
+        Widget:
+        BoxLayout:
+            size_hint_y: None
+            height: dp(55)
+            spacing: dp(10)
+            SuccessButton:
+                text: "✅ Guardar"
+                on_release: root.guardar()
+            SecondaryButton:
+                text: "⬅️ Volver"
+                size_hint_x: 0.4
+                on_release: root.volver()
+
+<EditarProductoScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: dp(15)
+        spacing: dp(15)
+        canvas.before:
+            Color:
+                rgba: 0.93, 0.95, 0.98, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+        Label:
+            text: "Editar Producto"
+            font_size: '22sp'
+            bold: True
+            color: 0.1, 0.1, 0.2, 1
+            size_hint_y: None
+            height: dp(40)
+        ModernSpinner:
+            id: producto_spinner
+            text: "Seleccionar producto"
+            values: []
+            on_text: root._cargar_datos()
+        CardLayout:
+            ModernTextInput:
+                id: nombre_input
+                hint_text: "📝 Nombre"
+            ModernTextInput:
+                id: pc_input
+                hint_text: "💵 Precio compra"
+                input_filter: 'float'
+            ModernTextInput:
+                id: pv_input
+                hint_text: "🏷️ Precio venta"
+                input_filter: 'float'
+            ModernTextInput:
+                id: stock_input
+                hint_text: "📦 Stock"
+                input_filter: 'int'
+        Widget:
+        BoxLayout:
+            size_hint_y: None
+            height: dp(55)
+            spacing: dp(10)
+            SuccessButton:
+                text: "✅ Guardar"
+                on_release: root.guardar()
+            SecondaryButton:
+                text: "⬅️ Volver"
+                size_hint_x: 0.4
+                on_release: root.volver()
+        Label:
+            id: resultado
+            text: ""
+            font_size: '14sp'
+            color: 0.1, 0.1, 0.1, 1
+            halign: 'center'
+            size_hint_y: None
+            height: self.texture_size[1]
+
+<RegistrarVentaScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: dp(15)
+        spacing: dp(15)
+        canvas.before:
+            Color:
+                rgba: 0.93, 0.95, 0.98, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+        Label:
+            text: "🛒 Registrar Venta"
+            font_size: '22sp'
+            bold: True
+            color: 0.1, 0.1, 0.2, 1
+            size_hint_y: None
+            height: dp(40)
+        ScrollView:
+            BoxLayout:
+                orientation: 'vertical'
+                spacing: dp(15)
+                size_hint_y: None
+                height: self.minimum_height
+                CardLayout:
+                    Label:
+                        text: "Producto y Cantidad"
+                        font_size: '14sp'
+                        bold: True
+                        color: 0.1, 0.1, 0.1, 1
+                        size_hint_y: None
+                        height: dp(20)
+                    ModernSpinner:
+                        id: producto_spinner
+                        text: "Seleccionar producto"
+                        values: []
+                        on_text: root._actualizar_total()
+                    ModernTextInput:
+                        id: cantidad_input
+                        hint_text: "📦 Cantidad"
+                        input_filter: 'int'
+                        on_text: root._actualizar_total()
+                CardLayout:
+                    Label:
+                        text: "Método de Pago"
+                        font_size: '14sp'
+                        bold: True
+                        color: 0.1, 0.1, 0.1, 1
+                        size_hint_y: None
+                        height: dp(20)
+                    ModernSpinner:
+                        id: metodo_spinner
+                        text: "Efectivo Bs"
+                        values: ["Efectivo Bs", "Pago Móvil", "Efectivo USD", "Fiado"]
+                    ModernTextInput:
+                        id: monto_input
+                        hint_text: "💵 Monto recibido (vacío = exacto)"
+                        input_filter: 'float'
+                        opacity: 1 if root.ids.metodo_spinner.text in ["Efectivo Bs", "Pago Móvil"] else 0
+                        disabled: root.ids.metodo_spinner.text not in ["Efectivo Bs", "Pago Móvil"]
+                    ModernTextInput:
+                        id: cliente_input
+                        hint_text: "👤 Nombre del cliente"
+                        opacity: 1 if root.ids.metodo_spinner.text == "Fiado" else 0
+                        disabled: root.ids.metodo_spinner.text != "Fiado"
+                BoxLayout:
+                    size_hint_y: None
+                    height: dp(60)
+                    canvas.before:
+                        Color:
+                            rgba: 0.0, 0.6, 0.3, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [dp(10),]
+                    Label:
+                        id: total_label
+                        text: "Total: Bs. 0.00"
+                        font_size: '20sp'
+                        bold: True
+                        color: 1, 1, 1, 1
+                BoxLayout:
+                    size_hint_y: None
+                    height: dp(55)
+                    spacing: dp(10)
+                    SuccessButton:
+                        text: "✅ Registrar Venta"
+                        on_release: root.registrar()
+                    SecondaryButton:
+                        text: "⬅️ Volver"
+                        size_hint_x: 0.4
+                        on_release: root.volver()
+                Label:
+                    id: resultado
+                    text: ""
+                    font_size: '14sp'
+                    color: 0.1, 0.1, 0.1, 1
+                    text_size: self.width, None
+                    halign: 'center'
+                    valign: 'top'
+                    size_hint_y: None
+                    height: self.texture_size[1]
+
+<RegistrarCompraScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: dp(15)
+        spacing: dp(15)
+        canvas.before:
+            Color:
+                rgba: 0.93, 0.95, 0.98, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+        Label:
+            text: "📦 Registrar Compra"
+            font_size: '22sp'
+            bold: True
+            color: 0.1, 0.1, 0.2, 1
+            size_hint_y: None
+            height: dp(40)
+        CardLayout:
+            Label:
+                text: "Datos de la compra"
+                font_size: '14sp'
+                bold: True
+                color: 0.1, 0.1, 0.1, 1
+                size_hint_y: None
+                height: dp(20)
+            ModernSpinner:
+                id: producto_spinner
+                text: "Seleccionar producto"
+                values: []
+            ModernTextInput:
+                id: cantidad_input
+                hint_text: "📦 Cantidad a ingresar"
+                input_filter: 'int'
+            ModernTextInput:
+                id: costo_input
+                hint_text: "💵 Costo unitario Bs. (opcional)"
+                input_filter: 'float'
+        Widget:
+        BoxLayout:
+            size_hint_y: None
+            height: dp(55)
+            spacing: dp(10)
+            SuccessButton:
+                text: "✅ Registrar Compra"
+                on_release: root.registrar()
+            SecondaryButton:
+                text: "⬅️ Volver"
+                size_hint_x: 0.4
+                on_release: root.volver()
+        Label:
+            id: resultado
+            text: ""
+            font_size: '14sp'
+            color: 0.1, 0.1, 0.1, 1
+            text_size: self.width, None
+            halign: 'center'
+            valign: 'top'
+            size_hint_y: None
+            height: self.texture_size[1]
+
+<SaldarFiadoScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: dp(15)
+        spacing: dp(15)
+        canvas.before:
+            Color:
+                rgba: 0.93, 0.95, 0.98, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+        Label:
+            text: "💵 Cobrar Fiado"
+            font_size: '22sp'
+            bold: True
+            color: 0.1, 0.1, 0.2, 1
+            size_hint_y: None
+            height: dp(40)
+        ScrollView:
+            BoxLayout:
+                orientation: 'vertical'
+                spacing: dp(15)
+                size_hint_y: None
+                height: self.minimum_height
+                CardLayout:
+                    Label:
+                        text: "Cliente y Deuda"
+                        font_size: '14sp'
+                        bold: True
+                        color: 0.1, 0.1, 0.1, 1
+                        size_hint_y: None
+                        height: dp(20)
+                    ModernSpinner:
+                        id: cliente_spinner
+                        text: "Seleccionar cliente"
+                        values: []
+                        on_text: root._cargar_fiados()
+                    ModernSpinner:
+                        id: fiado_spinner
+                        text: "Seleccionar fiado"
+                        values: []
+                CardLayout:
+                    Label:
+                        text: "Pago"
+                        font_size: '14sp'
+                        bold: True
+                        color: 0.1, 0.1, 0.1, 1
+                        size_hint_y: None
+                        height: dp(20)
+                    BoxLayout:
+                        size_hint_y: None
+                        height: dp(48)
+                        spacing: dp(10)
+                        ModernTextInput:
+                            id: monto_input
+                            hint_text: "💵 Monto a pagar (Bs.)"
+                            input_filter: 'float'
+                        PrimaryButton:
+                            text: "Pagar Todo"
+                            size_hint_x: 0.4
+                            on_release: root.pagar_todo()
+                    ModernSpinner:
+                        id: metodo_spinner
+                        text: "Efectivo Bs"
+                        values: ["Efectivo Bs", "Pago Móvil"]
+                BoxLayout:
+                    size_hint_y: None
+                    height: dp(55)
+                    spacing: dp(10)
+                    SuccessButton:
+                        text: "✅ Confirmar Pago"
+                        on_release: root.saldar()
+                    SecondaryButton:
+                        text: "⬅️ Volver"
+                        size_hint_x: 0.4
+                        on_release: root.volver()
+                Label:
+                    id: resultado
+                    text: ""
+                    font_size: '14sp'
+                    color: 0.1, 0.1, 0.1, 1
+                    text_size: self.width, None
+                    halign: 'center'
+                    valign: 'top'
+                    size_hint_y: None
+                    height: self.texture_size[1]
+
+<CambiarTasaScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: dp(15)
+        spacing: dp(15)
+        canvas.before:
+            Color:
+                rgba: 0.93, 0.95, 0.98, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+        Label:
+            text: "Cambiar Tasa"
+            font_size: '22sp'
+            bold: True
+            color: 0.1, 0.1, 0.2, 1
+            size_hint_y: None
+            height: dp(40)
+        Label:
+            id: actual
+            text: ""
+            font_size: '14sp'
+            color: 0.3, 0.3, 0.3, 1
+            size_hint_y: None
+            height: dp(30)
+        CardLayout:
+            ModernTextInput:
+                id: tasa_input
+                hint_text: "💱 Nueva tasa (Bs./USD)"
+                input_filter: 'float'
+        Widget:
+        BoxLayout:
+            size_hint_y: None
+            height: dp(55)
+            spacing: dp(10)
+            SuccessButton:
+                text: "Guardar (Manual)"
+                on_release: root.guardar()
+            PrimaryButton:
+                text: "Volver a BCV"
+                on_release: root.volver_bcv()
+        SecondaryButton:
+            text: "⬅️ Volver"
+            on_release: root.volver()
+        Label:
+            id: resultado
+            text: ""
+            font_size: '14sp'
+            color: 0.1, 0.1, 0.1, 1
+            halign: 'center'
+            size_hint_y: None
+            height: self.texture_size[1]
+
+<CambiarToleranciaScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: dp(15)
+        spacing: dp(15)
+        canvas.before:
+            Color:
+                rgba: 0.93, 0.95, 0.98, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+        Label:
+            text: "Tolerancia de Redondeo"
+            font_size: '22sp'
+            bold: True
+            color: 0.1, 0.1, 0.2, 1
+            size_hint_y: None
+            height: dp(40)
+        Label:
+            id: actual
+            text: ""
+            font_size: '14sp'
+            color: 0.3, 0.3, 0.3, 1
+            size_hint_y: None
+            height: dp(30)
+        CardLayout:
+            ModernTextInput:
+                id: tolerancia_input
+                hint_text: "⚖️ Tolerancia (Bs.)"
+                input_filter: 'float'
+        Widget:
+        SuccessButton:
+            text: "Guardar"
+            on_release: root.guardar()
+        SecondaryButton:
+            text: "⬅️ Volver"
+            on_release: root.volver()
+        Label:
+            id: resultado
+            text: ""
+            font_size: '14sp'
+            color: 0.1, 0.1, 0.1, 1
+            halign: 'center'
+            size_hint_y: None
+            height: self.texture_size[1]
+
+<AnularMovimientoScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: dp(15)
+        spacing: dp(15)
+        canvas.before:
+            Color:
+                rgba: 0.93, 0.95, 0.98, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+        Label:
+            text: "Anular Movimiento"
+            font_size: '22sp'
+            bold: True
+            color: 0.9, 0.3, 0.3, 1
+            size_hint_y: None
+            height: dp(40)
+        ModernSpinner:
+            id: movimiento_spinner
+            text: "Seleccionar movimiento"
+            values: []
+        Widget:
+        DangerButton:
+            text: "🗑️ Anular movimiento"
+            on_release: root.anular()
+        SecondaryButton:
+            text: "⬅️ Volver"
+            on_release: root.volver()
+        Label:
+            id: resultado
+            text: ""
+            font_size: '14sp'
+            color: 0.1, 0.1, 0.1, 1
+            halign: 'center'
+            size_hint_y: None
+            height: self.texture_size[1]
+
+<GestionarProductoScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: dp(15)
+        spacing: dp(15)
+        canvas.before:
+            Color:
+                rgba: 0.93, 0.95, 0.98, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+        Label:
+            text: "Gestionar Producto"
+            font_size: '22sp'
+            bold: True
+            color: 0.1, 0.1, 0.2, 1
+            size_hint_y: None
+            height: dp(40)
+        ModernSpinner:
+            id: producto_spinner
+            text: "Seleccionar producto"
+            values: []
+        Widget:
+        BoxLayout:
+            size_hint_y: None
+            height: dp(55)
+            spacing: dp(10)
+            SuccessButton:
+                text: "✅ Reactivar"
+                on_release: root.reactivar()
+            DangerButton:
+                text: "❌ Desactivar"
+                on_release: root.desactivar()
+        SecondaryButton:
+            text: "⬅️ Volver"
+            on_release: root.volver()
+        Label:
+            id: resultado
+            text: ""
+            font_size: '14sp'
+            color: 0.1, 0.1, 0.1, 1
+            halign: 'center'
+            size_hint_y: None
+            height: self.texture_size[1]
+
+<MyScreenManager>:
+    MenuScreen:
+        name: "menu"
+    ConfiguracionScreen:
+        name: "configuracion"
+    MostrarTextoScreen:
+        name: "mostrar_texto"
+    HistorialScreen:
+        name: "historial"
+    CierreScreen:
+        name: "cierre"
+    AgregarProductoScreen:
+        name: "agregar_producto"
+    RegistrarCompraScreen:
+        name: "registrar_compra"
+    RegistrarVentaScreen:
+        name: "registrar_venta"
+    SaldarFiadoScreen:
+        name: "saldar_fiado"
+    EditarProductoScreen:
+        name: "editar_producto"
+    CambiarTasaScreen:
+        name: "cambiar_tasa"
+    CambiarToleranciaScreen:
+        name: "cambiar_tolerancia"
+    AnularMovimientoScreen:
+        name: "anular_movimiento"
+    GestionarProductoScreen:
+        name: "gestionar_producto"
