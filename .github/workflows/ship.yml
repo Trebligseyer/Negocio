@@ -35,7 +35,7 @@ jobs:
         run: |
           mkdir -p ~/.buildozer/android/platform/android-sdk
           yes | sdkmanager --licenses
-          
+
       - name: Build with Buildozer
         run: |
           buildozer -v android debug
