@@ -30,16 +30,23 @@ jobs:
           sudo apt-get install -y git zip unzip openjdk-17-jdk autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev cmake libffi-dev libssl-dev
           python -m pip install --upgrade pip
           pip install buildozer cython==0.29.36
-      
+
       - name: Accept Android Licenses
         run: |
-          mkdir -p ~/.buildozer/android/platform/android-sdk
-          yes | sdkmanager --licenses
+          SDK_ROOT="$HOME/.buildozer/android/platform/android-sdk"
+          mkdir -p "$SDK_ROOT/cmdline-tools"
+          curl -fsSL "https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip" -o /tmp/cmdline-tools.zip
+          unzip -q /tmp/cmdline-tools.zip -d /tmp/cmdtools-extract
+          mv /tmp/cmdtools-extract/cmdline-tools "$SDK_ROOT/cmdline-tools/latest"
+          export PATH="$SDK_ROOT/cmdline-tools/latest/bin:$PATH"
+          yes | sdkmanager --sdk_root="$SDK_ROOT" --licenses
 
       - name: Build with Buildozer
         run: |
+          SDK_ROOT="$HOME/.buildozer/android/platform/android-sdk"
+          export PATH="$SDK_ROOT/cmdline-tools/latest/bin:$PATH"
           buildozer -v android debug
-        
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
